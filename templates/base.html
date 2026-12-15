@@ -1,9 +1,0 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title or "Департамент питания" }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
-<body>{% if current_user %}<aside class="sidebar"><div class="brand"><span class="brand-mark">П</span><div><b>Департамент</b><small>питания и соц. обеспечения</small></div></div>
-<div class="nav-caption">РАБОЧЕЕ МЕНЮ</div>{% for key,label in nav %}<a class="nav-link {% if request.path == '/' ~ key or (key=='dashboard' and request.path=='/dashboard') %}active{% endif %}" href="{{ url_for('dashboard') if key=='dashboard' else url_for('reports') if key=='reports' else url_for('listing',section=key) }}">{{ label }}</a>{% endfor %}{% if current_role == 'admin_user' %}<a class="nav-link {% if request.path == '/users' %}active{% endif %}" href="{{ url_for('users') }}">Пользователи</a>{% endif %}
-<div class="sidebar-bottom"><small>{{ current_user }} · {{ current_role }}</small><a href="{{ url_for('logout') }}">Выйти</a></div></aside>{% endif %}
-<main class="{% if current_user %}main{% else %}login-main{% endif %}">
-{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
-{% block content %}{% endblock %}</main></body></html>
